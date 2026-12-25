@@ -60,7 +60,8 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .v5dot { width: 9px; height: 9px; border-radius: 50%; background: #d9531a; flex: none; }
 .v5brand span:last-child { font-family: var(--v5serif); font-weight: 400; font-size: 20px; letter-spacing: .035em; line-height: 1; }
 .v5sig { padding-left: 16px; border-left: 1px solid var(--v5rule2); font-family: var(--v5mono); font-size: 10.5px; color: var(--v5ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.v5nav { display: flex; align-items: center; margin-left: auto; }
+.v5nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.v5nav .nav-short { display: none; }
 .v5nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 10px; border-radius: 6px; color: var(--v5ink2); text-decoration: none; font-family: var(--v5sans); font-size: 13px; white-space: nowrap; transition: background var(--v5dur1) var(--v5ease), color var(--v5dur1) var(--v5ease); }
 .v5nav a:hover { background: var(--v5paper2); color: var(--v5ink); }
 
@@ -331,6 +332,8 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
   .ringlegend { gap: 2px 10px; }
   .ringbtn__txt b { font-size: 13.5px; }
   .v5nav a { font-size: 12px; }
+  .v5nav .nav-long { display: none; }
+  .v5nav .nav-short { display: inline; }
 }
 
 @media (max-height: 620px) and (min-width: 1025px) {

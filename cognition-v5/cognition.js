@@ -109,7 +109,7 @@
     $('#v5-states').innerHTML = C.states.map(s => `<li>${esc(s)}</li>`).join('');
     $('#v5-sourcenote').textContent = C.sourceNote;
     $('#v5-core-count').textContent = `${NODES.length} records / ${EDGES.length} links`;
-    $('#v5-core').setAttribute('aria-label', `COGNITION v5 core: ${NODES.length} records and ${EDGES.length} links`);
+    $('#v5-core').setAttribute('aria-label', `Evidence orbits core: ${NODES.length} records and ${EDGES.length} links`);
   }
   function buildTicker() {
     const items = D.timeline.map(e => `<span class="v5ticker__item"><b>${esc(e.date)}</b>${esc(e.title)}</span>`).join('');

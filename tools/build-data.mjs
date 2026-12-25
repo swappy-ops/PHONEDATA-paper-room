@@ -519,7 +519,7 @@ const cogEdges = [
 ].map(([from, to, type, label, why, evidence], i) => ({ id: `L-${String(i + 1).padStart(2, '0')}`, from, to, type, label, why, evidence }));
 
 const cognition = {
-  sourceNote: 'COGNITION v5 is a new PHONEDATA build shaped by the vocabulary of swapnil_COGNITION_v4.html (modified 15 May 2026). No v5 source existed in the archive when this was built on 25 Dec 2026. Every node, count and link below comes from archive records; the seven state names are conceptual vocabulary inherited from v4, not a diagnosis or a data label.',
+  sourceNote: 'Evidence orbits is the PHONEDATA evidence room\'s orbital survey chart, shaped by the vocabulary of swapnil_COGNITION_v4.html (modified 15 May 2026). Every node, count and link below comes from archive records; the seven state names are conceptual vocabulary inherited from v4, not a diagnosis or a data label. The canonical COGNITION v5 document is hosted at swappy-ops.github.io/PHONEDATA/cognition-v5/.',
   states: ['observer', 'fractured', 'reactor', 'oracle', 'archivist', 'dissolution', 'ascension'],
   rings: [
     { id: 'people', label: 'People', note: 'Chat totals from the Life Timeline index' },
@@ -535,7 +535,7 @@ const data = {
     name: 'PHONEDATA', signature: 'D:\\phonme\\00-INDEX\\CASE-2026-12-25', archive: 'D:\\phonme',
     generated: '2026-12-25', reorganized: '2026-12-25',
     inventory: { files: 38425, topFolders: 17, messages: 105685, duplicates: 253, voiceNotes: 10430 },
-    note: 'Every record here is drawn from files in D:\\phonme. Derived notes and analyst inferences are labelled as such. No v5 source existed; COGNITION v5 is a new companion build.'
+    note: 'Every record here is drawn from files in D:\\phonme. Derived notes and analyst inferences are labelled as such. PHONEDATA-paper-room is the canonical entry point; the COGNITION v5 document is hosted in PHONEDATA.'
   },
   threads: {
     documented: { label: 'Documented', note: 'Explicitly stated or listed by a named archive source. Solid red thread.' },
