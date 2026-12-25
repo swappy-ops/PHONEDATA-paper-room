@@ -148,6 +148,7 @@ kbd {
 .envtabs__out .i { width: 13px; height: 13px; }
 .topbar__tools { display: flex; align-items: center; gap: 2px; flex: none; }
 .topbar__tools kbd { margin-left: 4px; }
+.mirror-note { flex: none; margin: 0; padding: 7px 20px; border-bottom: 1px solid var(--rule); background: var(--paper-2); color: var(--ink-2); font-family: var(--sans); font-size: 12.5px; line-height: 1.45; text-align: center; }
 .tab-short, .lab-short { display: none; }
 
 /* ------------------------------------------------------------------ workspace and paper views */

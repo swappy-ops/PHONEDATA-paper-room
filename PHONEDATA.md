@@ -23,6 +23,19 @@ Then open `http://127.0.0.1:8765/index.html`. Fonts are local system families. D
 - `index.html#catalogue?q=kasar&state=Transcribed`
 - `cognition-v5/index.html`
 
+## Public copy (GitHub Pages)
+
+Live at https://swappy-ops.github.io/PHONEDATA-paper-room/ from the public repository `swappy-ops/PHONEDATA-paper-room`, branch `main`.
+
+The raw archive files stay in `D:\phonme` and are not in the repository. On the `github.io` copy:
+
+- A small "Exhibition copy" strip appears under the topbar.
+- Source buttons open `source.html`, which shows the archive path a record points to and explains that the file is local only. `404.html` handles any missing path with the same explanation.
+- The voice note audio control is replaced by a note; the opus recording is not served.
+- All gallery, record sheet, timeline, catalogue, search and COGNITION chart views work unchanged.
+
+Add `?mirror=1` to a local URL (for example `index.html?mirror=1#wall?focus=protest-voice`) to preview the public-copy behaviour. The local server remains the full build with real source files and audio.
+
 ## Files added
 
 - `index.html` · paper topbar, four hash-routed environments, record sheet, search and keys dialogs.
@@ -33,6 +46,7 @@ Then open `http://127.0.0.1:8765/index.html`. Fonts are local system families. D
 - `cognition-v5/index.html`, `cognition-v5/cognition.css`, `cognition-v5/cognition.js` · COGNITION v5 orbital chart.
 - `tools/build-data.mjs` · deterministic data generator. Run `node tools/build-data.mjs` to rebuild `assets/data.js`.
 - `PHONEDATA.md` · this note.
+- `source.html`, `404.html` · public-copy notice pages for source files and missing paths.
 
 ## What is real and what is new
 

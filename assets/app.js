@@ -24,6 +24,8 @@
   const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let reduced = !!reduceQuery.matches;
+  // GitHub Pages copy: raw archive files are not in the repo, so source buttons explain that instead of opening a dead path.
+  const PUBLIC_MIRROR = /\.github\.io$/i.test(location.hostname) || location.search.includes('mirror=1');
 
   const objById = new Map(D.objects.map(o => [o.id, o]));
   const docById = new Map(D.documents.map(d => [d.id, d]));
@@ -313,7 +315,7 @@
           ${doc ? `<button type="button" class="btn" data-go-examine="${doc.id}">Examine document</button>` : ''}
           ${state.view !== 'wall' ? `<button type="button" class="btn" data-goto-wall="${o.id}">Show on wall</button>` : ''}
         </div>
-        ${o.kind === 'voice' ? `<audio class="insp__audio" controls preload="none" src="${o.source.href}">Audio controls are not available here. <a href="${o.source.href}">Open the original opus file</a>.</audio>` : ''}
+        ${o.kind === 'voice' ? (PUBLIC_MIRROR ? `<p class="insp__note"><b>Audio</b> The opus voice note stays in the local archive and is not included in this public copy.</p>` : `<audio class="insp__audio" controls preload="none" src="${o.source.href}">Audio controls are not available here. <a href="${o.source.href}">Open the original opus file</a>.</audio>`) : ''}
         <section class="inspsec"><h3>Facts</h3>
           <dl class="facts">${o.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
         </section>
@@ -779,7 +781,7 @@
     if (d.kind === 'audio') {
       orig = `<div class="audio-wrap">
         <div class="audio-card"><span class="audio-card__tag">Original audio · opus</span><strong>${esc(d.original.label)}</strong><p>${esc(d.original.meta.map(m => m[0] + ': ' + m[1]).join(' · '))}</p></div>
-        <audio controls preload="metadata" src="${d.original.src}">Audio controls are not available here. <a href="${d.original.src}">Open the original opus file</a>.</audio>
+        ${PUBLIC_MIRROR ? `<p class="insp__note"><b>Public copy</b> The opus recording stays in the local archive at 06-MEDIA\\voice-memos\\Download and is not served from this copy.</p>` : `<audio controls preload="metadata" src="${d.original.src}">Audio controls are not available here. <a href="${d.original.src}">Open the original opus file</a>.</audio>`}
         <dl class="facts">${d.original.meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
       </div>`;
     } else if (d.kind === 'ocr') {
@@ -989,6 +991,18 @@
 
   scrim.addEventListener('click', () => { if (state.panelOpen) closeInspector({ fromUser: true, clearState: true }); });
 
+  // On the public GitHub Pages copy, every source button opens a clear notice page rather than a 404.
+  if (PUBLIC_MIRROR) {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]'); if (!a) return;
+      const href = a.getAttribute('href');
+      if (a.target === '_blank' && !/^(https?:|source\.html)/.test(href)) {
+        e.preventDefault();
+        window.open('source.html?p=' + encodeURIComponent(href), '_blank', 'noopener');
+      }
+    }, true);
+  }
+
   // examine doc list
   $('#doclist').addEventListener('click', e => {
     const b = e.target.closest('[data-doc]'); if (!b) return;
@@ -1091,6 +1105,10 @@
 
   /* ------------------------------------------------------------ boot */
   function boot() {
+    if (PUBLIC_MIRROR) {
+      const bar = $('#topbar');
+      if (bar) bar.insertAdjacentHTML('afterend', '<p class="mirror-note" role="note">Exhibition copy. The raw archive files stay local, so source buttons open a short notice instead of the file.</p>');
+    }
     $$('[data-thread-count]').forEach(el => { el.textContent = D.relationships.filter(r => r.type === el.dataset.threadCount).length; });
     renderWallObjects();
     renderThreads();
