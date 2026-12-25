@@ -1,0 +1,8 @@
+# The raw phone dump stays out of git. Only the PHONEDATA site is tracked here.
+/*
+!/index.html
+!/assets/
+!/cognition-v5/
+!/tools/
+!/PHONEDATA.md
+!/.gitignore

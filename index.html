@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHONEDATA · Evidence room</title>
+<meta name="description" content="PHONEDATA: the D:\phonme phone dump as an evidence wall, document examination table, dated timeline, catalogue and COGNITION v5 orbital map. Built only from real archive records.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23c8471d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/phonme.css">
+</head>
+<body data-env="wall">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#wall" aria-label="PHONEDATA home">
+    <span class="brand__dot" aria-hidden="true"></span>
+    <span class="brand__name">PHONEDATA</span>
+  </a>
+  <span class="sig" title="Archive signature">D:\phonme\00-INDEX\CASE-2026-12-25</span>
+  <nav class="envtabs" aria-label="Environments">
+    <a href="#wall" data-tab="wall"><span class="lab-full">Evidence wall</span><span class="lab-short">Wall</span></a>
+    <a href="#examine" data-tab="examine">Examine</a>
+    <a href="#timeline" data-tab="timeline">Timeline</a>
+    <a href="#catalogue" data-tab="catalogue">Catalogue</a>
+    <a class="envtabs__out" href="cognition-v5/index.html" data-tab="cognition"><span class="tab-long">Intelligence map</span><span class="tab-short">Cognition</span> <span aria-hidden="true">↗</span></a>
+  </nav>
+  <div class="topbar__tools">
+    <button type="button" class="btn btn--quiet" id="search-open" aria-haspopup="dialog" aria-controls="search-dialog">
+      <svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <span>Search</span><kbd>Ctrl K</kbd>
+    </button>
+    <button type="button" class="btn btn--quiet keysbtn" id="keys-open" aria-haspopup="dialog" aria-controls="keys-dialog">Keys</button>
+  </div>
+</header>
+
+<div class="workspace" id="workspace">
+<main id="main">
+
+  <!-- 01 EVIDENCE WALL -->
+  <section class="view view--wall" id="view-wall" data-view="wall" aria-label="Evidence wall">
+    <div class="wallbar">
+      <div class="wallbar__lead">
+        <h1 class="wallbar__title">Evidence wall</h1>
+        <span class="wallbar__sub">21 records · 20 threads<span class="wallbar__hint"> · Drag to pan, scroll to zoom, click a pin or a red thread</span><span class="wallbar__hintmob"> · Tap a pin, use + to zoom</span></span>
+      </div>
+      <div class="wallbar__legend" role="group" aria-label="Filter threads by type">
+        <button type="button" class="tchip" data-thread-filter="documented" aria-pressed="true"><i class="tswatch tswatch--documented" aria-hidden="true"></i>Documented <b data-thread-count="documented">0</b></button>
+        <button type="button" class="tchip" data-thread-filter="series" aria-pressed="true"><i class="tswatch tswatch--series" aria-hidden="true"></i>Same series <b data-thread-count="series">0</b></button>
+        <button type="button" class="tchip" data-thread-filter="inferred" aria-pressed="true"><i class="tswatch tswatch--inferred" aria-hidden="true"></i>Unverified <b data-thread-count="inferred">0</b></button>
+      </div>
+      <div class="wallbar__zoom" role="group" aria-label="Board view">
+        <button type="button" class="zbtn" id="zoom-out" aria-label="Zoom out">-</button>
+        <output class="zout" id="zoom-pct" aria-label="Zoom level">100%</output>
+        <button type="button" class="zbtn" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="zbtn zbtn--text" id="wall-fit" title="Fit the whole board (0)">Fit</button>
+        <button type="button" class="zbtn zbtn--text" id="thread-index" title="Open the thread index">Thread index</button>
+      </div>
+    </div>
+    <div class="wallstage-wrap">
+      <div class="wall-stage" id="wall-stage" tabindex="0" aria-label="Evidence board. Drag to pan. Use the wheel or plus and minus to zoom. Press Tab to step through 21 pinned records, then Enter to open a record sheet.">
+        <div class="world" id="wall-world">
+          <svg class="threads" id="wall-threads" viewBox="0 0 1780 980" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="objects" id="wall-objects"></div>
+        </div>
+        <div class="minimap" aria-hidden="true">
+          <canvas id="minimap" width="142" height="78"></canvas>
+          <span>Board index</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 DOCUMENT EXAMINATION -->
+  <section class="view view--examine" id="view-examine" data-view="examine" aria-label="Document examination" hidden>
+    <header class="viewhead" id="exam-top"></header>
+    <nav class="filetabs" id="doclist" aria-label="Files on the examination table"></nav>
+    <div class="examine-grid">
+      <div class="exam-main">
+        <div class="exam-top" id="exam-dochead"></div>
+        <div class="exam-panes" id="exam-panes"></div>
+      </div>
+      <aside class="exam-aside" id="exam-aside" aria-label="Notes, checks and provenance"></aside>
+    </div>
+  </section>
+
+  <!-- 03 TIMELINE -->
+  <section class="view view--timeline" id="view-timeline" data-view="timeline" aria-label="Timeline" hidden>
+    <header class="viewhead">
+      <div>
+        <h1>Timeline</h1>
+        <p>Dated records from the Life Timeline index and named archive files. Anything without a reliable date stays in the undated tray.</p>
+      </div>
+      <p class="viewhead__meta" id="timeline-meta">32 dated records<br>3 undated held apart</p>
+    </header>
+    <div class="timeline-wrap chron-grid" id="timeline-content"></div>
+  </section>
+
+  <!-- 04 CATALOGUE -->
+  <section class="view view--catalogue" id="view-catalogue" data-view="catalogue" aria-label="Catalogue" hidden>
+    <header class="viewhead">
+      <div>
+        <h1>Archive catalogue</h1>
+        <p>Search, filter and sort the same 21 records without the board. Open a row to inspect it, or follow the source link straight to the file.</p>
+      </div>
+      <p class="viewhead__meta">21 records · 5 transcription states<br>Source files open in a new tab</p>
+    </header>
+    <div class="catwrap">
+      <div class="catbar" role="search" aria-label="Catalogue filters">
+        <div class="field field--q">
+          <label for="cat-q">Search records</label>
+          <input id="cat-q" type="search" placeholder="Title, path, tag or code" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="cat-type">Type</label>
+          <select id="cat-type"></select>
+        </div>
+        <div class="field">
+          <label for="cat-state">Transcription state</label>
+          <select id="cat-state"></select>
+        </div>
+        <div class="field">
+          <label for="cat-sort">Sort</label>
+          <select id="cat-sort">
+            <option value="date-desc">Newest first</option>
+            <option value="date-asc">Oldest first</option>
+            <option value="title-asc">Title A to Z</option>
+            <option value="type-asc">Type</option>
+            <option value="state-asc">Transcription state</option>
+          </select>
+        </div>
+        <output class="catcount" id="cat-count" aria-live="polite">21 records</output>
+      </div>
+      <div class="tablewrap">
+        <table class="cat" id="cat-table">
+          <caption class="sr-only">Archive records. Select a title or row to open its record sheet. Open source opens the real file in a new tab.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Record</th>
+              <th scope="col">Type</th>
+              <th scope="col">Date</th>
+              <th scope="col">Transcription</th>
+              <th scope="col">Source</th>
+              <th scope="col"><span class="sr-only">Open source</span></th>
+            </tr>
+          </thead>
+          <tbody id="cat-body"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="cat-empty" hidden>
+        <p><strong>No record matches these filters</strong></p>
+        <p>Try a wider search term, or reset to the full catalogue.</p>
+        <button type="button" class="btn btn--ember" id="cat-clear">Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<aside class="inspector" id="inspector" tabindex="-1" aria-label="Record sheet" aria-hidden="true" hidden></aside>
+</div>
+
+<dialog class="dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="searchbox" role="search">
+    <h2 id="search-title" class="sr-only">Search all archive records</h2>
+    <div class="searchbox__row">
+      <svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <label for="search-input" class="sr-only">Search records</label>
+      <input id="search-input" type="search" placeholder="Search records" autocomplete="off" spellcheck="false" aria-controls="search-results">
+      <button type="button" class="btn btn--quiet" data-close-dialog>Esc</button>
+    </div>
+    <p class="searchbox__hint">Enter opens the record on the wall. Arrow keys move through results. Esc closes.</p>
+    <ul class="searchresults" id="search-results" aria-label="Search results"></ul>
+  </div>
+</dialog>
+
+<dialog class="dialog dialog--narrow" id="keys-dialog" aria-labelledby="keys-title">
+  <div class="keysbox">
+    <div class="keysbox__head">
+      <h2 id="keys-title">Keys &amp; shortcuts</h2>
+      <button type="button" class="iconbtn" data-close-dialog aria-label="Close">
+        <svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <table class="keys">
+      <caption class="sr-only">Keyboard shortcuts</caption>
+      <tbody>
+        <tr><th scope="row"><kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>/</kbd></th><td>Open search</td></tr>
+        <tr><th scope="row"><kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>C</kbd></th><td>Evidence wall, Examine, Timeline, Catalogue</td></tr>
+        <tr><th scope="row"><kbd>Tab</kbd> / <kbd>Enter</kbd></th><td>Step through pins and open a record sheet</td></tr>
+        <tr><th scope="row"><kbd>[</kbd> / <kbd>]</kbd></th><td>Previous or next record on the wall</td></tr>
+        <tr><th scope="row">Arrow keys</th><td>Pan the board</td></tr>
+        <tr><th scope="row"><kbd>+</kbd> / <kbd>-</kbd></th><td>Zoom the board in or out</td></tr>
+        <tr><th scope="row"><kbd>0</kbd></th><td>Fit the whole board</td></tr>
+        <tr><th scope="row"><kbd>Esc</kbd></th><td>Close the record sheet or a dialog</td></tr>
+        <tr><th scope="row">Drag / scroll</th><td>Pan and zoom the board. Click a thread to read why it exists.</td></tr>
+      </tbody>
+    </table>
+    <p class="keysbox__note">Reduced motion is respected: camera moves snap, thread and orbit motion is held, and the orbital map starts paused.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" id="sr-live" aria-live="polite"></p>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

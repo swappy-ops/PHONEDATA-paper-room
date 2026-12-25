@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COGNITION v5 · PHONEDATA intelligence map</title>
+<meta name="description" content="COGNITION v5: an orbital survey chart of the D:\phonme archive. 20 real archive records on four orbits, 19 sourced or labelled unverified links, and truthful counts. Built from the vocabulary of COGNITION v4.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23c8471d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="cognition.css">
+</head>
+<body>
+<a class="skip" href="#v5-stage">Skip to orbital map</a>
+<header class="v5top">
+  <a class="v5brand" href="../index.html#wall" aria-label="PHONEDATA gallery"><span class="v5dot" aria-hidden="true"></span><span>PHONEDATA</span></a>
+  <span class="v5sig mono" title="Surface signature">D:\phonme\03-PROJECTS\cognition\COGNITION-v5</span>
+  <nav class="v5nav" aria-label="Gallery"><a href="../index.html#wall">Back to gallery <span aria-hidden="true">←</span></a></nav>
+</header>
+
+<main class="v5main" id="v5-stage">
+  <div class="v5-plane" id="v5-plane">
+    <svg class="v5-orbits" id="v5-orbits" aria-hidden="true"></svg>
+    <svg class="v5-links" id="v5-links" aria-hidden="true"></svg>
+    <div class="v5-core" id="v5-core" aria-hidden="true">
+      <strong>COGNITION <span>v5</span></strong>
+      <span class="mono">PHONEDATA / ORBITAL MAP</span>
+      <small class="mono" id="v5-core-count"></small>
+    </div>
+    <div class="v5-nodes" id="v5-nodes" role="group" aria-label="Orbital nodes. Tab to each node, or use the left and right arrow keys to step through records."></div>
+  </div>
+
+  <div class="v5-hud">
+    <section class="hud-card hud-card--left" aria-labelledby="v5-title">
+      <p class="hud-kicker">Intelligence map</p>
+      <h1 id="v5-title">The archive on four orbits</h1>
+      <p class="hud-lede">People, practice, builds and record from D:\phonme. Solid lines appear only where a source states the link. Dotted lines are unverified notes. Hover or focus a mark to see its record.</p>
+      <div class="ringlegend" id="ring-legend" role="group" aria-label="Filter orbits by ring"></div>
+      <div class="hud-actions">
+        <button type="button" class="v5btn" id="v5-orbit-toggle" aria-pressed="true">Pause orbit</button>
+        <button type="button" class="v5btn" id="v5-info-toggle" aria-controls="v5-right" aria-expanded="false">Counts &amp; about</button>
+        <button type="button" class="v5btn v5btn--text" id="v5-filter-clear" hidden>Show all rings</button>
+      </div>
+    </section>
+
+    <aside class="hud-card hud-card--right" id="v5-right" aria-label="Counts and selected record">
+      <div id="v5-telemetry-view">
+        <p class="hud-kicker">Counts</p>
+        <div class="tele" id="v5-telemetry"></div>
+        <div class="states">
+          <p class="hud-kicker" style="margin-top:18px">State vocabulary from v4</p>
+          <ul class="statechips" id="v5-states"></ul>
+          <p class="tiny">Conceptual vocabulary from COGNITION v4. Not a diagnosis and not attached to any node or measurement.</p>
+        </div>
+        <details class="about" id="v5-about">
+          <summary>About this surface</summary>
+          <p id="v5-sourcenote"></p>
+        </details>
+        <div class="hud-actions hud-actions--right"><button type="button" class="v5btn v5btn--ghost" id="v5-info-close" hidden>Close counts</button></div>
+      </div>
+      <div id="v5-detail" hidden></div>
+    </aside>
+  </div>
+
+  <div class="v5-zoom" role="group" aria-label="Chart view controls">
+    <button type="button" id="v5-zoom-out" aria-label="Zoom out">-</button>
+    <output id="v5-zoom-pct" aria-label="Zoom level">100%</output>
+    <button type="button" id="v5-zoom-in" aria-label="Zoom in">+</button>
+    <button type="button" id="v5-reset">Reset</button>
+  </div>
+
+  <p class="v5-hint">Drag to rotate · Scroll or + / - to zoom · Select a mark or line · Space pauses orbit · Esc clears</p>
+
+  <footer class="v5ticker" id="v5-ticker" aria-label="Dated archive records">
+    <div class="v5ticker__track" id="v5-ticker-track"></div>
+  </footer>
+  <p class="sr-only" id="v5-sr" aria-live="polite"></p>
+</main>
+
+<script src="../assets/data.js"></script>
+<script src="cognition.js"></script>
+</body>
+</html>
